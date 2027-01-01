@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お知らせ | リグモ</title>
+<meta name="description" content="リグモからのお知らせの一覧です。">
+<link rel="icon" href="../img/icon-orange.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header class="sub"><a href="../" class="home">リグモ</a><nav><a href="../" class="home">トップへ戻る</a></nav></header>
+<main class="list"><h1>お知らせ</h1><div id="years"></div></main>
+<footer id="link"><nav aria-label="外部のページ"><a href="https://x.com/ligmoSPNOVA" rel="me noopener">X</a><a href="https://www.twitch.tv/ligmo__" rel="me noopener">Twitch</a><a href="https://www.youtube.com/@ligmo_dao" rel="me noopener">YouTube</a><a href="https://note.com/ligmo" rel="me noopener">note</a></nav><small>© 2027 リグモ</small><small class="src">アイコンの絵:<a href="https://x.com/rou51449811" target="_blank" rel="noopener">ぬむさん</a></small></footer>
+<script src="../news.js"></script><script src="../list.js"></script>
+<script>
+/* 年ごとに分けて、すべてのお知らせを出す */
+for(const y of new Set(newsSorted().map(x=>x.date.slice(0,4)))){
+  const h=document.createElement('h2'),ul=document.createElement('ul');h.textContent=y+'年';ul.className='news';
+  showNews(ul,newsSorted().filter(x=>x.date.startsWith(y)));document.getElementById('years').append(h,ul);
+}
+if(!location.hostname.endsWith('.github.io'))document.querySelectorAll('.home').forEach(a=>a.href='../index.html');
+</script></body></html>
